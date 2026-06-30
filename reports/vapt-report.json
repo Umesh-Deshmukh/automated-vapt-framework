@@ -1,0 +1,38 @@
+{
+  "project_name": "Localhost Smoke Test",
+  "started_at": "2026-06-30T10:44:20.199163+00:00",
+  "completed_at": "2026-06-30T10:44:27.444129+00:00",
+  "findings": [
+    {
+      "title": "Open TCP port 8080",
+      "severity": "info",
+      "target": "https://localhost",
+      "evidence": "localhost:8080 accepted a TCP connection.",
+      "recommendation": "Confirm the service is required and restrict access where possible.",
+      "check_id": "tcp.open_port"
+    },
+    {
+      "title": "HTTP check failed",
+      "severity": "info",
+      "target": "https://localhost",
+      "evidence": "timed out",
+      "recommendation": "Verify the target is reachable over HTTP or HTTPS.",
+      "check_id": "http.unreachable"
+    },
+    {
+      "title": "TLS certificate validation failed",
+      "severity": "medium",
+      "target": "https://localhost",
+      "evidence": "timed out",
+      "recommendation": "Install a valid certificate from a trusted CA and verify hostname coverage.",
+      "check_id": "tls.validation_failed"
+    }
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 0,
+    "info": 2
+  }
+}

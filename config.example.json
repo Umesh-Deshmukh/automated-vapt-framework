@@ -1,0 +1,7 @@
+{
+  "project_name": "Demo Assessment",
+  "targets": ["https://example.com"],
+  "allowed_targets": ["example.com"],
+  "ports": [80, 443, 8080, 8443],
+  "timeout_seconds": 3
+}

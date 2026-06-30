@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Localhost Smoke Test - VAPT Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 32px; color: #1f2933; }
+    h1 { margin-bottom: 4px; }
+    .meta { color: #52606d; margin-bottom: 24px; }
+    .summary { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .pill { border: 1px solid #d9e2ec; border-radius: 6px; padding: 8px 12px; background: #f8fafc; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; border-bottom: 1px solid #d9e2ec; padding: 10px; }
+    th { background: #f1f5f9; }
+    .critical, .high { color: #b42318; font-weight: bold; }
+    .medium { color: #b54708; font-weight: bold; }
+    .low { color: #175cd3; font-weight: bold; }
+    .info { color: #475467; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Localhost Smoke Test</h1>
+  <div class="meta">Started: 2026-06-30T10:44:20.199163+00:00 | Completed: 2026-06-30T10:44:27.444129+00:00</div>
+  <section class="summary">
+    <div class="pill">Critical: 0</div>
+    <div class="pill">High: 0</div>
+    <div class="pill">Medium: 1</div>
+    <div class="pill">Low: 0</div>
+    <div class="pill">Info: 2</div>
+  </section>
+  <table>
+    <thead>
+      <tr>
+        <th>Severity</th>
+        <th>Finding</th>
+        <th>Target</th>
+        <th>Evidence</th>
+        <th>Recommendation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+  <td class="info">info</td>
+  <td>Open TCP port 8080</td>
+  <td>https://localhost</td>
+  <td>localhost:8080 accepted a TCP connection.</td>
+  <td>Confirm the service is required and restrict access where possible.</td>
+</tr>
+<tr>
+  <td class="info">info</td>
+  <td>HTTP check failed</td>
+  <td>https://localhost</td>
+  <td>timed out</td>
+  <td>Verify the target is reachable over HTTP or HTTPS.</td>
+</tr>
+<tr>
+  <td class="medium">medium</td>
+  <td>TLS certificate validation failed</td>
+  <td>https://localhost</td>
+  <td>timed out</td>
+  <td>Install a valid certificate from a trusted CA and verify hostname coverage.</td>
+</tr>
+    </tbody>
+  </table>
+</body>
+</html>
